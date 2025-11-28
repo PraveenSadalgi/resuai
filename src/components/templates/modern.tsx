@@ -100,6 +100,20 @@ export default function ModernTemplate({ resumeData }: TemplateProps) {
                     >
                     {exp.description}
                     </div>
+                    {(exp.liveLink || exp.githubLink) && (
+                      <div className="flex items-center gap-x-3 mt-1">
+                        {exp.liveLink && (
+                          <a href={ensureProtocol(exp.liveLink)} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline flex items-center gap-1">
+                            <Link size={10} /> Live
+                          </a>
+                        )}
+                        {exp.githubLink && (
+                          <a href={ensureProtocol(exp.githubLink)} target="_blank" rel="noopener noreferrer" className="text-xs text-primary hover:underline flex items-center gap-1">
+                            <Github size={10} /> GitHub
+                          </a>
+                        )}
+                      </div>
+                    )}
                      {exp.projects && exp.projects.length > 0 && (
                         <div className="mt-2 pl-4">
                             <h4 className="font-semibold text-xs flex items-center gap-2 mb-1 text-primary/90">

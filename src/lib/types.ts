@@ -14,6 +14,8 @@ export interface Experience {
   company: string;
   date: string;
   description: string;
+  liveLink?: string;
+  githubLink?: string;
   projects?: WorkProject[];
 }
 
@@ -56,6 +58,7 @@ export interface ResumeData {
   location: string;
   github: string;
   linkedin: string;
+  links?: {label: string, url: string}[];
   summary: string;
   experience: Experience[];
   education: Education[];

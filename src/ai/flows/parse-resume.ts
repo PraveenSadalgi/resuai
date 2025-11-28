@@ -21,6 +21,10 @@ const ParsedResumeOutputSchema = z.object({
   location: z.string().describe('The city and state, e.g., "San Francisco, CA".'),
   github: z.string().optional().describe('The GitHub profile URL.'),
   linkedin: z.string().optional().describe('The LinkedIn profile URL.'),
+  links: z.array(z.object({
+    label: z.string().describe('A descriptive label for the link, e.g., "LinkedIn", "GitHub", "Portfolio", "Live Project".'),
+    url: z.string().describe('The URL of the hyperlink.')
+  })).optional().describe('A list of all hyperlinks found in the resume, including LinkedIn, GitHub, portfolio, live project links, and any other website URLs.'),
   imageUrl: z.string().optional().describe("The URL of the user's profile picture, if present in the document. This should be a data URI."),
   summary: z
     .string()
@@ -37,6 +41,18 @@ const ParsedResumeOutputSchema = z.object({
           .describe(
             'An improved, bulleted list of responsibilities and achievements, starting each line with "•".'
           ),
+        liveLink: z.string().optional().describe('The live demo URL for the experience.'),
+        githubLink: z.string().optional().describe('The GitHub repository URL for the experience.'),
+        projects: z.array(
+          z.object({
+            id: z.string(),
+            name: z.string().describe('The name of the work project.'),
+            role: z.string().describe('The user\'s role in the project.'),
+            description: z.string().describe('The description of the project.'),
+            liveLink: z.string().optional().describe('The live demo URL for the work project.'),
+            githubLink: z.string().optional().describe('The GitHub repository URL for the work project.'),
+          })
+        ).optional().describe('Key projects within this experience.'),
       })
     )
     .describe('The professional work experience.'),
@@ -65,6 +81,8 @@ const ParsedResumeOutputSchema = z.object({
           .describe(
             'An improved, concise description of the project and its outcomes.'
           ),
+        liveLink: z.string().optional().describe('The live demo URL for the project.'),
+        githubLink: z.string().optional().describe('The GitHub repository URL for the project.'),
       })
     )
     .describe('A list of personal or academic projects.'),
@@ -104,12 +122,13 @@ const prompt = ai.definePrompt({
   2.  **Parse ALL Sections:** Analyze the resume file. Extract every section you find, including standard sections (Contact Info, Summary, Experience, etc.) and any other sections like "Awards", "Publications", "Certifications", or "Achievements".
   3.  **Extract Structured Data:** Identify and extract the following:
       *   Contact Information (name, email, phone, location, GitHub, LinkedIn).
+      *   **Hyperlinks**: Carefully scan the entire resume content, including all sections such as contact info, projects, experience, and any other text areas, for all URLs and hyperlinks. Extract every single URL found, regardless of format (e.g., http://, https://, www., or shortened links). For each URL, determine its type based on context or domain (e.g., "LinkedIn Profile" for linkedin.com URLs, "GitHub Repository" for github.com, "Personal Portfolio" for personal websites, "Live Project" for project demo links, "Other" for miscellaneous sites). Provide a clear, descriptive label for each and include the full URL. Populate the 'links' array with all extracted hyperlinks. Additionally, if LinkedIn or GitHub profiles are found, also fill the 'linkedin' and 'github' fields respectively for backward compatibility.
       *   **Image**: If there is a profile picture in the resume, extract it and return it as a data URI in the 'imageUrl' field.
       *   Professional Summary.
-      *   Work Experience (role, company, dates, description).
+      *   **Work Experience**: Extract role, company, dates, description. For each experience, look for associated live links (e.g., portfolio or demo sites) and GitHub links (repositories). Also, identify any key projects within the experience, including their names, user's role, descriptions, and any associated live/GitHub links.
       *   Education (school, degree, dates).
       *   Skills.
-      *   Personal Projects.
+      *   **Personal Projects**: Extract name, description. For each project, look for associated live links and GitHub links.
       *   **Achievements / Other Sections**: Group any additional sections like "Awards", "Honors", "Publications", or "Certifications" into the 'achievements' field. Extract the content from these sections.
   4.  **Improve ALL Content:** As you extract the data, improve it.
       *   **Summary:** Rewrite the professional summary to be more concise and impactful.
@@ -117,7 +136,7 @@ const prompt = ai.definePrompt({
       *   **Projects:** Make project descriptions more professional and results-focused.
       *   **Skills:** Extract all listed skills and suggest 3-5 additional relevant skills based on the content.
       *   **Achievements/Other:** For any other section found, rewrite each point to be a crisp, short, and effective sentence. Do not remove them.
-  5.  **Assign IDs:** For each entry in experience, education, and projects, generate a unique string ID (e.g., "exp1", "edu1").
+  5.  **Assign IDs:** For each entry in experience, education, projects, and work projects, generate a unique string ID (e.g., "exp1", "edu1", "proj1", "work-proj-1").
   6.  **Format Output:** Return all extracted and improved data in the specified JSON format. If a section is not found, return an empty string or an empty array for that field, but ensure all information from the original resume is captured and improved in some field.
 
   **Resume File:**

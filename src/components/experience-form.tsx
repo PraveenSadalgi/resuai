@@ -99,6 +99,30 @@ export default function ExperienceForm({
                 placeholder="e.g., Jan 2021 - Present"
               />
             </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-2">
+                <Label htmlFor={`live-link-${exp.id}`}>Live Link</Label>
+                <Input
+                  id={`live-link-${exp.id}`}
+                  value={exp.liveLink || ""}
+                  onChange={(e) =>
+                    onNestedFieldChange("experience", index, "liveLink", e.target.value)
+                  }
+                  placeholder="e.g., https://example.com"
+                />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor={`github-link-${exp.id}`}>GitHub Link</Label>
+                <Input
+                  id={`github-link-${exp.id}`}
+                  value={exp.githubLink || ""}
+                  onChange={(e) =>
+                    onNestedFieldChange("experience", index, "githubLink", e.target.value)
+                  }
+                  placeholder="e.g., https://github.com/username/repo"
+                />
+              </div>
+            </div>
             <div className="space-y-2">
               <Label
                 htmlFor={`description-${exp.id}`}
