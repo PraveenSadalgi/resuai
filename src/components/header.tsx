@@ -30,15 +30,17 @@ export function Header() {
 
   const mainLinks = [
     { href: '/', label: 'Home', icon: Home },
+    { href: '/about', label: 'About', icon: FileText },
     { href: '/editor', label: 'Create Resume', icon: PencilRuler },
     { href: '/job-recommendations', label: 'Find Jobs', icon: Briefcase },
     { href: '/cover-letter', label: 'Cover Letter', icon: MailCheck },
   ];
 
   const templatesLinks = [
-     { href: '/templates', label: 'Resume Templates' },
-     { href: '/cover-letter/templates', label: 'Cover Letter Templates' },
+    { href: '/templates', label: 'Resume Templates' },
+    { href: '/cover-letter/templates', label: 'Cover Letter Templates' },
   ];
+
 
   const getLinkClass = (href: string, isTemplateLink = false) => {
     const isActive = isTemplateLink ? pathname.includes(href) : pathname === href;
@@ -134,27 +136,28 @@ export function Header() {
               <span className="hidden md:inline-block ml-2">Import</span>
             </Button>
             <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button
-                        variant="ghost"
-                        className={getLinkClass('/templates', true)}
-                    >
-                         <LayoutTemplate className="h-4 w-4" />
-                         <span className="hidden md:inline-block ml-2">Templates</span>
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuLabel>Choose a Template</DropdownMenuLabel>
-                    <DropdownMenuSeparator />
-                     {templatesLinks.map(link => (
-                        <DropdownMenuItem key={link.href} asChild>
-                            <Link href={link.href}>
-                                {link.label}
-                            </Link>
-                        </DropdownMenuItem>
-                    ))}
-                </DropdownMenuContent>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className={getLinkClass('/templates', true)}
+                >
+                  <LayoutTemplate className="h-4 w-4" />
+                  <span className="hidden md:inline-block ml-2">Templates</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>Choose a Template</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {templatesLinks.map(link => (
+                  <DropdownMenuItem key={link.href} asChild>
+                    <Link href={link.href} className="w-full">
+                      {link.label}
+                    </Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
             </DropdownMenu>
+
         </nav>
       </div>
     </header>

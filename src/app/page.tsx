@@ -384,9 +384,9 @@ const Footer: React.FC = () => (
         <div>
           <h4 className="mb-3 text-sm font-semibold">Company</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
-            <li><a className="hover:text-foreground">About</a></li>
-            <li><a className="hover:text-foreground">Careers</a></li>
-            <li><a className="hover:text-foreground">Blog</a></li>
+            <li><Link href="/about" className="hover:text-foreground">About</Link></li>
+            <li><a href="#" className="hover:text-foreground">Careers</a></li>
+            <li><a href="#" className="hover:text-foreground">Blog</a></li>
           </ul>
         </div>
         <div>
@@ -398,12 +398,14 @@ const Footer: React.FC = () => (
           </ul>
         </div>
       </div>
-      <div className="mt-8 flex flex-col justify-between gap-4 border-t pt-6 text-xs text-muted-foreground md:flex-row">
+      <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t pt-6 text-sm text-muted-foreground md:flex-row">
         <p>© {new Date().getFullYear()} ResuAI. All rights reserved.</p>
-        <div className="flex gap-4">
-          <a className="hover:text-foreground">Privacy</a>
-          <a className="hover:text-foreground">Terms</a>
-          <a className="hover:text-foreground">Security</a>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <Link href="/privacy-policy" className="hover:text-foreground hover:underline">Privacy Policy</Link>
+          <span className="text-muted-foreground/50">|</span>
+          <Link href="/terms-of-service" className="hover:text-foreground hover:underline">Terms of Service</Link>
+          <span className="text-muted-foreground/50">|</span>
+          <Link href="#contact" className="hover:text-foreground hover:underline">Contact</Link>
         </div>
       </div>
     </div>

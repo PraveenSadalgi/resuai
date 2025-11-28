@@ -26,8 +26,10 @@ export default function Controls({ resumeData }: ControlsProps) {
   const handleShare = () => {
     if (typeof window !== "undefined") {
       localStorage.setItem("resumeDataForPreview", JSON.stringify(resumeData));
-      const url = new URL("/preview", window.location.origin);
-      window.open(url.toString(), "_blank");
+      const previewUrl = new URL("/preview", window.location.origin).toString();
+      const shareText = `Check out my resume: ${previewUrl}`;
+      const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+      window.open(whatsappUrl, "_blank");
     }
   };
 
@@ -44,13 +46,17 @@ export default function Controls({ resumeData }: ControlsProps) {
                   Templates
               </Link>
             </Button>
-            <Button variant="ghost" size="icon" onClick={handleShare} aria-label="Share">
+            {/* <Button variant="ghost" size="icon" onClick={handleShare} aria-label="Share">
               <Share2 className="h-4 w-4" />
+            </Button> */}
+            <Button variant="outline" onClick={handleShare}>
+              <Share2 className="h-4 w-4 mr-2" />
+              Share
             </Button>
             <Button onClick={handlePrint}>
-                <Download className="h-4 w-4 mr-2" />
-                Download PDF
-              </Button>
+              <Download className="h-4 w-4 mr-2" />
+              Download PDF
+            </Button>
           </div>
         </div>
       </div>
